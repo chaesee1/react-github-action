@@ -37,5 +37,13 @@ test('on/off button has blue color', () => {
   });
 })
 
+test('prevent the -,+ button from being pressed when the on/off button is clicked ', () => {
+  render(<App />);
+  const onOffbuttonElement = screen.getByTestId("on/off-button");
+  fireEvent.click(onOffbuttonElement);
+  const plusButtonElement = screen.getByTestId('plus-button');
+  expect(plusButtonElement).toBeDisabled();
+})
+
 
 
